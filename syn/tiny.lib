@@ -1,0 +1,26 @@
+library(tiny) {
+  time_unit : "1ns";
+  cell(INV)  { area: 1; pin(A){direction:input;} pin(Y){direction:output; function:"A'";
+    timing(){ related_pin:"A"; intrinsic_rise: 0.06; intrinsic_fall: 0.06; }}}
+  cell(BUF)  { area: 1; pin(A){direction:input;} pin(Y){direction:output; function:"A";
+    timing(){ related_pin:"A"; intrinsic_rise: 0.08; intrinsic_fall: 0.08; }}}
+  cell(NAND2){ area: 2; pin(A){direction:input;} pin(B){direction:input;}
+    pin(Y){direction:output; function:"(A*B)'";
+    timing(){ related_pin:"A B"; intrinsic_rise: 0.10; intrinsic_fall: 0.10; }}}
+  cell(NOR2) { area: 2; pin(A){direction:input;} pin(B){direction:input;}
+    pin(Y){direction:output; function:"(A+B)'";
+    timing(){ related_pin:"A B"; intrinsic_rise: 0.10; intrinsic_fall: 0.10; }}}
+  cell(AND2) { area: 3; pin(A){direction:input;} pin(B){direction:input;}
+    pin(Y){direction:output; function:"A*B";
+    timing(){ related_pin:"A B"; intrinsic_rise: 0.14; intrinsic_fall: 0.14; }}}
+  cell(OR2)  { area: 3; pin(A){direction:input;} pin(B){direction:input;}
+    pin(Y){direction:output; function:"A+B";
+    timing(){ related_pin:"A B"; intrinsic_rise: 0.14; intrinsic_fall: 0.14; }}}
+  cell(XOR2) { area: 4; pin(A){direction:input;} pin(B){direction:input;}
+    pin(Y){direction:output; function:"(A^B)";
+    timing(){ related_pin:"A B"; intrinsic_rise: 0.18; intrinsic_fall: 0.18; }}}
+  cell(DFF)  { area: 6; ff(IQ,IQN){clocked_on:"C"; next_state:"D";}
+    pin(C){direction:input; clock:true;} pin(D){direction:input;}
+    pin(Q){direction:output; function:"IQ";
+    timing(){ related_pin:"C"; intrinsic_rise: 0.20; intrinsic_fall: 0.20; }}}
+}

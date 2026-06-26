@@ -1,0 +1,5 @@
+Yosys synthesis summary — alu8 (8-bit registered ALU)
+  Cells: 243  (DFFs: 29, gates: AND/NAND/OR/NOR/XOR/XNOR/MUX/NOT)
+  Longest combinational topological path: 20 logic levels  (timing proxy)
+  Netlist: syn/alu8_netlist.v
+For ns-accurate timing, run OpenSTA with a real Liberty (sta/run_sta.tcl).

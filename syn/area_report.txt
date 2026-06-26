@@ -1,0 +1,49 @@
+
+5. Printing statistics.
+
+=== alu8 ===
+
+   Number of wires:                217
+   Number of wire bits:            264
+   Number of public wires:          12
+   Number of public wire bits:      59
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                243
+     $_AND_                         53
+     $_DFF_PN0_                     29
+     $_MUX_                          1
+     $_NAND_                       100
+     $_NOR_                          5
+     $_NOT_                         10
+     $_OR_                          34
+     $_XNOR_                         3
+     $_XOR_                          8
+
+
+4. Executing LTP pass (find longest path).
+
+Longest topological path in alu8 (length=20):
+    0: \ra [0]
+    1: $abc$814$new_n123_ (via $abc$814$auto$blifparse.cc:371:parse_blif$908)
+    2: $abc$814$new_n155_ (via $abc$814$auto$blifparse.cc:371:parse_blif$940)
+    3: $abc$814$new_n164_ (via $abc$814$auto$blifparse.cc:371:parse_blif$949)
+    4: $abc$814$new_n165_ (via $abc$814$auto$blifparse.cc:371:parse_blif$950)
+    5: $abc$814$new_n187_ (via $abc$814$auto$blifparse.cc:371:parse_blif$972)
+    6: $abc$814$new_n188_ (via $abc$814$auto$blifparse.cc:371:parse_blif$973)
+    7: $abc$814$new_n207_ (via $abc$814$auto$blifparse.cc:371:parse_blif$992)
+    8: $abc$814$new_n208_ (via $abc$814$auto$blifparse.cc:371:parse_blif$993)
+    9: $abc$814$new_n228_ (via $abc$814$auto$blifparse.cc:371:parse_blif$1013)
+   10: $abc$814$new_n229_ (via $abc$814$auto$blifparse.cc:371:parse_blif$1014)
+   11: $abc$814$new_n246_ (via $abc$814$auto$blifparse.cc:371:parse_blif$1031)
+   12: $abc$814$new_n248_ (via $abc$814$auto$blifparse.cc:371:parse_blif$1033)
+   13: $abc$814$new_n249_ (via $abc$814$auto$blifparse.cc:371:parse_blif$1034)
+   14: $abc$814$new_n251_ (via $abc$814$auto$blifparse.cc:371:parse_blif$1036)
+   15: $abc$814$new_n261_ (via $abc$814$auto$blifparse.cc:371:parse_blif$1046)
+   16: $abc$814$r[6] (via $abc$814$auto$blifparse.cc:371:parse_blif$1047)
+   17: $abc$814$new_n284_ (via $abc$814$auto$blifparse.cc:371:parse_blif$1069)
+   18: $abc$814$new_n285_ (via $abc$814$auto$blifparse.cc:371:parse_blif$1070)
+   19: $abc$814$new_n286_ (via $abc$814$auto$blifparse.cc:371:parse_blif$1071)
+   20: $abc$814$0\zero[0:0] (via $abc$814$auto$blifparse.cc:371:parse_blif$1072)
+   ff: \zero (via $auto$simplemap.cc:496:simplemap_adff$226)

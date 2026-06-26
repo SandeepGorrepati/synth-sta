@@ -1,0 +1,7 @@
+read_verilog rtl/alu8.v
+hierarchy -check -top alu8
+synth -top alu8
+abc -g AND,NAND,OR,NOR,XOR,XNOR,MUX
+clean
+tee -o syn/area_report.txt stat
+write_verilog -noattr syn/alu8_netlist.v
