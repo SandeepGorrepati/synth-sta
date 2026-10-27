@@ -1,47 +1,56 @@
-# Synthesis + STA: Yosys → OpenSTA
+# Registered-ALU synthesis and timing exploration
 
-RTL synthesized to a gate-level netlist with **Yosys**, with area/cell reporting and a
-longest-path (logic-depth) timing proxy — plus a ready **OpenSTA** script/SDC for
-ns-accurate **static timing analysis** sign-off.
+**Supporting tooling exercise:** an 8-bit registered ALU, Yosys synthesis reports,
+a logic-depth estimate and an OpenSTA script. This is separate from the
+[32-bit combinational synthesis/equivalence project](https://github.com/SandeepGorrepati/rtl-to-gdsii-openroad-flow).
 
-## Results (reproducible)
-- Yosys synthesis of `alu8`: **243 cells (29 DFFs)**, longest combinational path **20 logic levels**.
-- Gate-level netlist generated: `syn/alu8_netlist.v`.
-- See `syn/synthesis_summary.txt` and `syn/area_report.txt`.
+## What this repository contains
 
-## What it demonstrates
-- **RTL synthesis**: elaboration → optimization → technology mapping (`abc`) → netlist.
-- **Area/resource analysis**: cell counts and breakdown.
-- **Timing**: logic-depth proxy now (Yosys `ltp`), and a full **OpenSTA** flow
-  (clock constraint via SDC, `report_checks`, WNS/TNS) for real setup/hold slack.
+- `rtl/alu8.v`: an 8-bit ALU with input/output registers.
+- `syn/synth.ys`: Yosys synthesis flow.
+- `syn/alu8_netlist.v`: committed generated netlist.
+- `syn/synthesis_summary.txt` and `syn/area_report.txt`: captured synthesis reports.
+- `sta/run_sta.tcl` and `sta/alu8.sdc`: an OpenSTA script and example constraints.
+- `syn/tiny.lib`: a minimal example library.
 
-## Files
-```
-rtl/alu8.v               8-bit registered ALU (real adder/sub critical path)
-syn/synth.ys             Yosys synthesis script
-syn/tiny.lib             minimal example Liberty
-syn/alu8_netlist.v       synthesized gate-level netlist
-syn/synthesis_summary.txt / area_report.txt   reports
-sta/run_sta.tcl          OpenSTA timing script
-sta/alu8.sdc             timing constraints (500 MHz example)
-```
+## Reported scope
 
-## Run it (Ubuntu 22.04)
+The historical synthesis summary reports **243 cells, including 29 DFFs**, and
+a longest combinational path of **20 logic levels**. These are tool-dependent
+synthesis statistics. Cell counts are not physical area, and logic depth is not
+delay in nanoseconds.
+
+A timing script and example clock constraint are provided, but their presence
+does not establish a successful mapped-library STA run, WNS/TNS result,
+500 MHz operation, setup/hold closure or signoff. Use a compatible mapped netlist,
+Liberty library and constraints before interpreting any timing result.
+
+## Reproduce
+
+Install Yosys and run from the repository root:
+
 ```bash
-# synthesis (Yosys)
-sudo apt-get install -y yosys
 yosys syn/synth.ys
-
-# static timing analysis (OpenSTA) — use a real Liberty (e.g. your Sky130 .lib)
-# install OpenSTA (build from github.com/parallaxsw/OpenSTA) then:
-LIB=/path/to/sky130_fd_sc_hd__tt_025C_1v80.lib sta -no_init -f sta/run_sta.tcl
 ```
 
-## Extend it
-- Sweep the clock period in the SDC to find max frequency (WNS → 0).
-- Synthesize your RV32I pipeline and report critical path per pipe stage.
-- Add multicycle/false-path exceptions; compare pre/post-optimization timing.
+For timing exploration, install OpenSTA, map the design to the intended cell
+library, check that the netlist's cells exist in that library, and supply the
+library path:
 
-> Honest scope: Yosys + OpenSTA is the open-source synthesis/STA flow. Commercial
-> Design Compiler / PrimeTime go further, but you can speak to synthesis, mapping,
-> area, critical path, SDC constraints, and WNS/TNS from this.
+```bash
+LIB=/path/to/compatible/library.lib sta -no_init -f sta/run_sta.tcl
+```
+
+Inspect warnings, unresolved cells, clocks and constrained endpoints before using
+the reports. The example command is a starting point, not evidence that the
+committed generic netlist is timing-compatible with an arbitrary Sky130 library.
+
+## How this differs from the other synthesis project
+
+| Repository | Design | Main purpose |
+|---|---|---|
+| This `synth-sta` exercise | 8-bit registered ALU | Synthesis statistics and timing-flow exploration |
+| [`rtl-to-gdsii-openroad-flow`](https://github.com/SandeepGorrepati/rtl-to-gdsii-openroad-flow) | 32-bit combinational ALU | Independent RTL/netlist oracle simulation and formal combinational equivalence |
+
+Neither project is presented as completed physical implementation or production
+signoff. The existing repository names and URLs are preserved.
