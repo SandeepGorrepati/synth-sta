@@ -20,30 +20,19 @@ a longest combinational path of **20 logic levels**. These are tool-dependent
 synthesis statistics. Cell counts are not physical area, and logic depth is not
 delay in nanoseconds.
 
-A timing script and example clock constraint are provided, but their presence
-does not establish a successful mapped-library STA run, WNS/TNS result,
-500 MHz operation, setup/hold closure or signoff. Use a compatible mapped netlist,
-Liberty library and constraints before interpreting any timing result.
+## Mapped timing experiment
 
-## Reproduce
-
-Install Yosys and run from the repository root:
+Run the generic synthesis exercise with `yosys syn/synth.ys`. For timing, use a separate mapped build from the repository root. Supply the absolute path to the Sky130 HD typical library.
 
 ```bash
-yosys syn/synth.ys
+LIB=/absolute/path/sky130_fd_sc_hd__tt_025C_1v80.lib bash sta/mapped.sh
 ```
 
-For timing exploration, install OpenSTA, map the design to the intended cell
-library, check that the netlist's cells exist in that library, and supply the
-library path:
+The script maps flops and logic with the same Liberty file used by OpenSTA. It writes the mapped netlist and timing transcript under build/. A successful run verifies report generation. Inspect slack separately.
 
-```bash
-LIB=/path/to/compatible/library.lib sta -no_init -f sta/run_sta.tcl
-```
+With Yosys 0.71+230 (f144d5186), OpenSTA 2.0.17 and Sky130 HD TT 25 C 1.80 V, a 2 ns ideal clock and 0.3 ns input/output delays produced **setup WNS −0.59 ns and TNS −1.81 ns**. The worst register path missed by 0.587 ns. The 500 MHz target fails. These are pre-layout estimates at one corner without extracted interconnect, realistic external loading or hold closure. Reset is modeled as an input with the same delay.
 
-Inspect warnings, unresolved cells, clocks and constrained endpoints before using
-the reports. The example command is a starting point, not evidence that the
-committed generic netlist is timing-compatible with an arbitrary Sky130 library.
+Liberty SHA-256: `ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9`.
 
 ## How this differs from the other synthesis project
 
